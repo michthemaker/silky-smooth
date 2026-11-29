@@ -1,8 +1,11 @@
 import silky_smooth.lib.bytemuck
-import silky_smooth.lib.std { println }
+import silky_smooth.lib.std { println, eprintln, wprintln }
 
 pub effect fn main() -> ()
   ! bytemuck.PodCastError {
-  let _check = bytemuck.sizeOf<u8>
-  println("{:?} ", &.(0))
+  let check = bytemuck.sizeOf<u8>()
+  println("{:?} {} ", &.(0, check))
+  let _ne = 0
+  eprintln("{:?} ", &.(0))
+  wprintln("{:?} ", &.(0))
 }
